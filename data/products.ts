@@ -94,10 +94,10 @@ export const products: Product[] = [
     name: "Handcrafted Crochet Coasters",
     category: "Home Decor",
     price: 250,
-    image: "/products/decor-coaster-mug.png",
+    image: "/products/decor-coasters-pair.png",
     images: [
-      "/products/decor-coaster-mug.png",
       "/products/decor-coasters-pair.png",
+      "/products/decor-coaster-mug.png",
     ],
     shortDescription:
       "Scalloped hand-crocheted mug coasters in vibrant scarlet, sky blue, and forest green yarn.",
