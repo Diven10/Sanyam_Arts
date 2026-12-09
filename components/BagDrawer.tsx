@@ -3,7 +3,7 @@
 import React from "react";
 import { X, Trash2, MessageCircle, Minus, Plus } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { formatINR } from "@/data/products";
+import { formatINR, buildWhatsAppUrl } from "@/data/products";
 
 export function BagDrawer() {
   const { items, isOpen, totalItems, subtotal, closeCart, removeItem, updateQuantity } =
@@ -107,7 +107,7 @@ export function BagDrawer() {
               </span>
             </div>
             <a
-              href={`https://wa.me/919876543210?text=${encodeURIComponent(
+              href={buildWhatsAppUrl(
                 `Hello Sanyam Arts! I'd like to order:\n\n${items
                   .map(
                     (i) =>
@@ -116,7 +116,7 @@ export function BagDrawer() {
                       )}`
                   )
                   .join("\n")}\n\nTotal: ${formatINR(subtotal)}`
-              )}`}
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full bg-[#1E1E1E] text-[#F7F4EC] py-3 px-5 text-xs uppercase tracking-[0.16em] hover:bg-[#33312E] transition-colors flex items-center justify-center gap-2"

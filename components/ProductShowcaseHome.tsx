@@ -14,6 +14,7 @@ import {
 import {
   products,
   formatINR,
+  buildWhatsAppUrl,
   type Product,
   type ProductCategory,
 } from "@/data/products";
@@ -235,9 +236,9 @@ export function ProductShowcaseHome({
                 View All Products
               </button>
               <a
-                href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                href={buildWhatsAppUrl(
                   `Hello Sanyam Arts! I'd love to see your ${activeCategory} collection.`
-                )}`}
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-[#1E1E1E]/25 text-[#1E1E1E] px-6 py-2.5 text-xs uppercase tracking-[0.16em] hover:border-[#1E1E1E] transition-colors inline-flex items-center gap-2"
@@ -265,7 +266,7 @@ export function ProductShowcaseHome({
               FAQ
             </Link>
             <a
-              href="https://wa.me/919876543210"
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#1E1E1E]"
@@ -415,9 +416,9 @@ export function ProductShowcaseHome({
                     )}
                   </button>
                   <a
-                    href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                    href={buildWhatsAppUrl(
                       `Hello Sanyam Arts! I'm interested in the ${selectedProduct.name} (${formatINR(selectedProduct.price)}).`
-                    )}`}
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full border border-[#1E1E1E]/20 text-[#1E1E1E] py-2.5 px-5 text-xs uppercase tracking-[0.16em] hover:border-[#1E1E1E] transition-colors inline-flex items-center justify-center gap-2"

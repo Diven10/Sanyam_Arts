@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { MessageCircle, CheckCircle2, ArrowRight } from "lucide-react";
 import { SiteNavbar } from "@/components/SiteNavbar";
+import { buildWhatsAppUrl } from "@/data/products";
 
 const ITEM_TYPES = [
   "Crochet Pouch",
@@ -20,7 +21,7 @@ export default function CustomPage() {
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  const buildWhatsAppUrl = () => {
+  const buildCustomWhatsAppUrl = () => {
     const lines = [
       "Hello Sanyam Arts! I'd like to request a custom piece:",
       "",
@@ -30,9 +31,7 @@ export default function CustomPage() {
       colors ? `Preferred Colors: ${colors}` : null,
       notes ? `Notes: ${notes}` : null,
     ].filter(Boolean);
-    return `https://wa.me/919876543210?text=${encodeURIComponent(
-      lines.join("\n")
-    )}`;
+    return buildWhatsAppUrl(lines.join("\n"));
   };
 
   return (
@@ -69,7 +68,7 @@ export default function CustomPage() {
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
-                    href={buildWhatsAppUrl()}
+                    href={buildCustomWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[#1E1E1E] text-[#F7F4EC] px-5 py-3 text-xs uppercase tracking-[0.16em]"
@@ -175,7 +174,7 @@ export default function CustomPage() {
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
                   <a
-                    href={buildWhatsAppUrl()}
+                    href={buildCustomWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 border border-[#1E1E1E]/25 text-[#1E1E1E] py-3 px-5 text-xs uppercase tracking-[0.16em] hover:border-[#1E1E1E] transition-colors inline-flex items-center justify-center gap-2"

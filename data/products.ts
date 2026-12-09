@@ -147,6 +147,13 @@ export const products: Product[] = [
   },
 ];
 
+export const WHATSAPP_NUMBER = "917798844000";
+
+export function buildWhatsAppUrl(message?: string): string {
+  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
 export function formatINR(amount: number): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
