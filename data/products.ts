@@ -4,6 +4,14 @@ export type ProductCategory =
   | "Coin Bag"
   | "Keychains";
 
+export interface ColorVariant {
+  id: string;
+  name: string;
+  swatch: string;
+  secondarySwatch?: string;
+  image: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -11,6 +19,8 @@ export interface Product {
   category: ProductCategory;
   price: number;
   image: string;
+  /** Optional color variants allowing shoppers to switch shades inline */
+  colorVariants?: ColorVariant[];
   /** Optional ordered slide gallery shown in cards and quick-view modal */
   images?: string[];
   /** Optional product showcase video path (e.g. "/products/pouch.mp4") */
@@ -29,62 +39,86 @@ export const PRODUCT_CATEGORIES: ReadonlyArray<"All" | ProductCategory> = [
 
 export const products: Product[] = [
   {
-    id: "sa-pouch-cobalt-mint",
-    slug: "cobalt-mint-pearl-pouch",
-    name: "Cobalt & Mint Pearl Pouch",
+    id: "sa-pouch-pearl-rosette",
+    slug: "pearl-rosette-pouch",
+    name: "Pearl Rosette Pouch",
     category: "Pouches",
-    price: 450,
+    price: 180,
     image: "/products/pouch-cobalt-mint.png",
+    colorVariants: [
+      {
+        id: "cobalt-mint",
+        name: "Cobalt & Mint",
+        swatch: "#1D4ED8",
+        secondarySwatch: "#6EE7D8",
+        image: "/products/pouch-cobalt-mint.png",
+      },
+      {
+        id: "crimson-cream",
+        name: "Crimson & Cream",
+        swatch: "#8B1E2B",
+        secondarySwatch: "#F3ECE0",
+        image: "/products/pouch-crimson-cream.png",
+      },
+      {
+        id: "rose-blush",
+        name: "Rose & Blush",
+        swatch: "#E13C6C",
+        secondarySwatch: "#F8BBD0",
+        image: "/products/pouch-rose-blush.png",
+      },
+    ],
     shortDescription:
-      "Hand-crocheted cobalt blue and mint striped zipper pouch accented with a pearl-centered floral motif.",
+      "Hand-crocheted striped zipper pouch finished with a five-pearl rosette motif. Choose your favourite colourway.",
     details:
-      "Soft yarn · Smooth cream top zipper · Ideal for stationery, sunglasses, makeup, or travel cords.",
+      "Soft yarn · Smooth top zipper · Ideal for stationery, sunglasses, makeup, or travel cords.",
   },
   {
-    id: "sa-pouch-sunshine-daisy",
-    slug: "sunshine-daisy-pouch",
-    name: "Sunshine Daisy Pouch",
+    id: "sa-pouch-flower-applique",
+    slug: "flower-applique-pouch",
+    name: "Flower Applique Pouch",
     category: "Pouches",
-    price: 420,
-    image: "/products/pouch-sunshine-daisy.png",
+    price: 180,
+    image: "/products/pouch-aqua-flower.png",
+    colorVariants: [
+      {
+        id: "aqua-cream",
+        name: "Aqua & Cream",
+        swatch: "#67D5D2",
+        secondarySwatch: "#F6F3EB",
+        image: "/products/pouch-aqua-flower.png",
+      },
+      {
+        id: "sunshine-daisy",
+        name: "Sunshine Daisy",
+        swatch: "#F5B81D",
+        secondarySwatch: "#FAF7F0",
+        image: "/products/pouch-sunshine-daisy.png",
+      },
+    ],
     shortDescription:
-      "Warm marigold yellow and ivory striped crochet pouch finished with a raised puff-stitch white daisy applique.",
+      "Cushioned handmade crochet pouch topped with a dimensional crochet flower applique and smooth zip closure.",
     details:
-      "Hand-stitched puff daisy · Smooth cream top zipper · Lightweight and cushioned for everyday essentials.",
+      "Hand-stitched 3D flower · Smooth cream top zipper · Lightweight and cushioned for everyday essentials.",
   },
   {
-    id: "sa-pouch-crimson-cream",
-    slug: "crimson-cream-pearl-pouch",
-    name: "Crimson & Cream Pearl Pouch",
+    id: "sa-pouch-bow-tie",
+    slug: "bow-tie-pouch",
+    name: "Bow Tie Pouch",
     category: "Pouches",
-    price: 450,
-    image: "/products/pouch-crimson-cream.png",
-    shortDescription:
-      "Deep cherry-red and cream striped crochet pouch topped with a five-pearl rosette detail.",
-    details:
-      "Sturdy crochet stitchwork · Smooth top zipper · Great for daily accessories or gifting.",
-  },
-  {
-    id: "sa-pouch-rose-blush",
-    slug: "rose-blush-pearl-pouch",
-    name: "Rose & Blush Pearl Pouch",
-    category: "Pouches",
-    price: 450,
-    image: "/products/pouch-rose-blush.png",
-    shortDescription:
-      "Vibrant berry-rose and soft blush striped crochet pouch featuring a hand-beaded pearl flower accent.",
-    details:
-      "Soft tactile yarn · Top zip closure · Fits phones, cosmetics, or small everyday keepsakes.",
-  },
-  {
-    id: "sa-pouch-pastel-bow",
-    slug: "pastel-pink-bow-pouch",
-    name: "Pastel Pink Bow Pouch",
-    category: "Pouches",
-    price: 420,
+    price: 180,
     image: "/products/pouch-pastel-bow.png",
+    colorVariants: [
+      {
+        id: "pastel-pink",
+        name: "Pastel Pink",
+        swatch: "#F6B1C8",
+        secondarySwatch: "#FAF5F0",
+        image: "/products/pouch-pastel-bow.png",
+      },
+    ],
     shortDescription:
-      "Delicate baby-pink and cream striped crochet pouch adorned with a handmade crochet ribbon bow.",
+      "Delicate striped crochet pouch adorned with a handmade crochet bow tie and smooth top zipper.",
     details:
       "Hand-shaped crochet bow · Smooth top zipper · Soft protective sleeve for pens, skincare, or glasses.",
   },

@@ -15,6 +15,7 @@ import {
   products,
   formatINR,
   buildWhatsAppUrl,
+  type ColorVariant,
   type Product,
   type ProductCategory,
 } from "@/data/products";
@@ -33,11 +34,83 @@ export function ProductShowcaseHome({
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [addedId, setAddedId] = useState<string | null>(null);
   const [slideIndices, setSlideIndices] = useState<Record<string, number>>({});
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
   const filteredProducts = useMemo(() => {
     if (activeCategory === "All") return products;
     return products.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
+
+  const getActiveVariant = (product: Product): ColorVariant | null => {
+    const variants = product.colorVariants;
+    if (!variants || variants.length === 0) return null;
+    const chosenId = selectedVariants[product.id];
+    return variants.find((v) => v.id === chosenId) ?? variants[0];
+  };
+
+  const getDisplayImage = (product: Product): string =>
+    getActiveVariant(product)?.image ?? product.image;
+
+  const resolveProductForOrder = (product: Product): Product => {
+    const variant = getActiveVariant(product);
+    if (!variant) return product;
+    return {
+      ...product,
+      id: `${product.id}__${variant.id}`,
+      name: `${product.name} (${variant.name})`,
+      image: variant.image,
+    };
+  };
+
+  const selectVariant = (
+    product: Product,
+    variantId: string,
+    e?: React.MouseEvent
+  ) => {
+    if (e) e.stopPropagation();
+    setSelectedVariants((prev) => ({ ...prev, [product.id]: variantId }));
+  };
+
+  const renderColorSwatches = (product: Product, showLabel = true) => {
+    const variants = product.colorVariants;
+    if (!variants || variants.length === 0) return null;
+    const active = getActiveVariant(product);
+
+    return (
+      <div className="pt-2.5 flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2">
+          {variants.map((variant) => {
+            const isSelected = active?.id === variant.id;
+            return (
+              <button
+                key={variant.id}
+                type="button"
+                onClick={(e) => selectVariant(product, variant.id, e)}
+                aria-label={`Select ${variant.name} for ${product.name}`}
+                aria-pressed={isSelected}
+                title={variant.name}
+                className={`w-4 h-4 rounded-full border border-[#1E1E1E]/20 transition-transform ${
+                  isSelected
+                    ? "ring-1 ring-[#1E1E1E] ring-offset-2 ring-offset-[#E9E4D8] scale-110"
+                    : "hover:scale-110 opacity-80 hover:opacity-100"
+                }`}
+                style={{
+                  background: variant.secondarySwatch
+                    ? `linear-gradient(135deg, ${variant.swatch} 55%, ${variant.secondarySwatch} 55%)`
+                    : variant.swatch,
+                }}
+              />
+            );
+          })}
+        </div>
+        {showLabel && active && (
+          <span className="text-[11px] text-[#575148] tracking-wide">
+            {active.name}
+          </span>
+        )}
+      </div>
+    );
+  };
 
   const getSlides = (product: Product): string[] =>
     product.images && product.images.length > 0 ? product.images : [product.image];
@@ -68,8 +141,9 @@ export function ProductShowcaseHome({
   };
 
   const handleQuickAdd = (product: Product) => {
-    addItem(product);
-    setAddedId(product.id);
+    const resolved = resolveProductForOrder(product);
+    addItem(resolved);
+    setAddedId(resolved.id);
     setTimeout(() => setAddedId(null), 1500);
   };
 
@@ -194,8 +268,12 @@ export function ProductShowcaseHome({
                     ) : (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
-                        src={product.image}
-                        alt={product.name}
+                        src={getDisplayImage(product)}
+                        alt={
+                          getActiveVariant(product)
+                            ? `${product.name} in ${getActiveVariant(product)!.name}`
+                            : product.name
+                        }
                         className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.16)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
                       />
                     )}
@@ -210,6 +288,8 @@ export function ProductShowcaseHome({
                       {formatINR(product.price)}
                     </span>
                   </div>
+
+                  {renderColorSwatches(product)}
                 </div>
               );
             })}
@@ -374,8 +454,12 @@ export function ProductShowcaseHome({
                 ) : (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
-                    src={selectedProduct.image}
-                    alt={selectedProduct.name}
+                    src={getDisplayImage(selectedProduct)}
+                    alt={
+                      getActiveVariant(selectedProduct)
+                        ? `${selectedProduct.name} in ${getActiveVariant(selectedProduct)!.name}`
+                        : selectedProduct.name
+                    }
                     className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.18)]"
                   />
                 )}
@@ -392,6 +476,15 @@ export function ProductShowcaseHome({
                   <p className="text-base text-[#1E1E1E] tabular-nums">
                     {formatINR(selectedProduct.price)}
                   </p>
+                  {selectedProduct.colorVariants &&
+                    selectedProduct.colorVariants.length > 0 && (
+                      <div className="pt-1">
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#575148] mb-0.5">
+                          Colour
+                        </p>
+                        {renderColorSwatches(selectedProduct)}
+                      </div>
+                    )}
                   <p className="text-sm text-[#575148] leading-relaxed pt-1">
                     {selectedProduct.shortDescription}
                   </p>
@@ -406,7 +499,7 @@ export function ProductShowcaseHome({
                     onClick={() => handleQuickAdd(selectedProduct)}
                     className="w-full bg-[#1E1E1E] text-[#F7F4EC] py-3 px-5 text-xs uppercase tracking-[0.16em] hover:bg-[#33312E] transition-colors inline-flex items-center justify-center gap-2"
                   >
-                    {addedId === selectedProduct.id ? (
+                    {addedId === resolveProductForOrder(selectedProduct).id ? (
                       <>
                         <Check className="w-3.5 h-3.5" strokeWidth={1.5} />
                         Added to Bag
@@ -417,7 +510,7 @@ export function ProductShowcaseHome({
                   </button>
                   <a
                     href={buildWhatsAppUrl(
-                      `Hello Sanyam Arts! I'm interested in the ${selectedProduct.name} (${formatINR(selectedProduct.price)}).`
+                      `Hello Sanyam Arts! I'm interested in the ${resolveProductForOrder(selectedProduct).name} (${formatINR(selectedProduct.price)}).`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
