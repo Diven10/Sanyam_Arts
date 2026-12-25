@@ -143,7 +143,7 @@ export const products: Product[] = [
     slug: "foldable-rose-coaster-pot",
     name: "Foldable Rose Coaster & Pot",
     category: "Home Decor",
-    price: 480,
+    price: 150,
     image: "/products/decor-rose-unfolded-pot.png",
     images: [
       "/products/decor-rose-unfolded-pot.png",
@@ -160,7 +160,7 @@ export const products: Product[] = [
     slug: "evil-eye-crochet-keychain",
     name: "Evil Eye Crochet Keychain",
     category: "Keychains",
-    price: 220,
+    price: 54,
     image: "/products/keychain-evil-eye.png",
     shortDescription:
       "Hand-crocheted Mediterranean evil eye charm in cobalt, turquoise, white, and jet black on a sturdy keyring.",
@@ -172,7 +172,7 @@ export const products: Product[] = [
     slug: "shubh-labh-crochet-hanging",
     name: "Shubh Labh Crochet Hanging",
     category: "Home Decor",
-    price: 380,
+    price: 108,
     image: "/products/decor-shubh-labh.png",
     shortDescription:
       "Festive pair of hand-stitched red and marigold yellow 'Shubh Labh' door hangings accented with white pearl strands and golden filigree bells.",
