@@ -112,6 +112,8 @@ export function ProductShowcaseHome({
     );
   };
 
+  const isVideoMedia = (src: string): boolean => /\.(mp4|webm)$/i.test(src);
+
   const getSlides = (product: Product): string[] =>
     product.images && product.images.length > 0 ? product.images : [product.image];
 
@@ -217,14 +219,33 @@ export function ProductShowcaseHome({
                             {slides.map((src, idx) => (
                               <div
                                 key={src}
-                                className="w-full h-full shrink-0 overflow-hidden flex items-center justify-center px-4"
+                                className="relative w-full h-full shrink-0 overflow-hidden flex items-center justify-center px-4"
                               >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                  src={src}
-                                  alt={`${product.name} view ${idx + 1}`}
-                                  className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.16)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
-                                />
+                                {isVideoMedia(src) ? (
+                                  <>
+                                    <video
+                                      src={src}
+                                      poster={product.image}
+                                      autoPlay
+                                      muted
+                                      loop
+                                      playsInline
+                                      preload="metadata"
+                                      className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.16)]"
+                                    />
+                                    <span className="absolute top-1 right-4 inline-flex items-center gap-1 px-2 py-0.5 text-[10px] uppercase tracking-wider bg-[#1E1E1E]/75 text-[#F7F4EC]">
+                                      <Play className="w-2.5 h-2.5 fill-current" />
+                                      Video
+                                    </span>
+                                  </>
+                                ) : (
+                                  /* eslint-disable-next-line @next/next/no-img-element */
+                                  <img
+                                    src={src}
+                                    alt={`${product.name} view ${idx + 1}`}
+                                    className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.16)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.03]"
+                                  />
+                                )}
                               </div>
                             ))}
                           </div>
@@ -407,12 +428,25 @@ export function ProductShowcaseHome({
                             key={src}
                             className="w-full h-full shrink-0 overflow-hidden flex items-center justify-center px-4"
                           >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={src}
-                              alt={`${selectedProduct.name} view ${idx + 1}`}
-                              className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.18)]"
-                            />
+                            {isVideoMedia(src) ? (
+                              <video
+                                src={src}
+                                poster={selectedProduct.image}
+                                controls
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.18)]"
+                              />
+                            ) : (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img
+                                src={src}
+                                alt={`${selectedProduct.name} view ${idx + 1}`}
+                                className="w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(30,30,30,0.18)]"
+                              />
+                            )}
                           </div>
                         ))}
                       </div>
