@@ -61,6 +61,13 @@ export const products: Product[] = [
         image: "/products/pouch-crimson-cream.png",
       },
       {
+        id: "emerald-white",
+        name: "Emerald & White",
+        swatch: "#16A34A",
+        secondarySwatch: "#F7F7F5",
+        image: "/products/pouch-emerald-white.png",
+      },
+      {
         id: "cobalt-mint",
         name: "Cobalt & Mint",
         swatch: "#1D4ED8",
