@@ -175,9 +175,9 @@ export const products: Product[] = [
     price: 380,
     image: "/products/decor-shubh-labh.png",
     shortDescription:
-      "Festive pair of hand-stitched yellow and red 'Shubh Labh' door hangings accented with faux pearls and golden ghungroo bells.",
+      "Festive pair of hand-stitched red and marigold yellow 'Shubh Labh' door hangings accented with white pearl strands and golden filigree bells.",
     details:
-      "Pair of auspicious wall & doorway hangings · Marigold yellow loops with crimson border · Hand-finished bells.",
+      "Pair of auspicious wall & doorway hangings · Crimson puff-petal border with yellow center · Pearl strands & golden bells.",
   },
 ];
 
