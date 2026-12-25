@@ -154,9 +154,9 @@ export const products: Product[] = [
     image: "/products/decor-rose-unfolded-pot.png",
     images: [
       "/products/decor-rose-unfolded-pot.png",
+      "/products/decor-rose-video.mp4",
       "/products/decor-rose-hand-pot.png",
       "/products/decor-rose-potted.png",
-      "/products/decor-rose-video.mp4",
     ],
     shortDescription:
       "Convertible crochet coaster bordered with burgundy rosebuds that folds neatly into a blooming bouquet and mustard knit pot.",
