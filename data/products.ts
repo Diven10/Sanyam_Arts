@@ -44,14 +44,14 @@ export const products: Product[] = [
     name: "Pearl Rosette Pouch",
     category: "Pouches",
     price: 180,
-    image: "/products/pouch-cobalt-mint.png",
+    image: "/products/pouch-rose-blush.png",
     colorVariants: [
       {
-        id: "cobalt-mint",
-        name: "Cobalt & Mint",
-        swatch: "#1D4ED8",
-        secondarySwatch: "#6EE7D8",
-        image: "/products/pouch-cobalt-mint.png",
+        id: "rose-blush",
+        name: "Rose & Blush",
+        swatch: "#E13C6C",
+        secondarySwatch: "#F8BBD0",
+        image: "/products/pouch-rose-blush.png",
       },
       {
         id: "crimson-cream",
@@ -61,11 +61,11 @@ export const products: Product[] = [
         image: "/products/pouch-crimson-cream.png",
       },
       {
-        id: "rose-blush",
-        name: "Rose & Blush",
-        swatch: "#E13C6C",
-        secondarySwatch: "#F8BBD0",
-        image: "/products/pouch-rose-blush.png",
+        id: "cobalt-mint",
+        name: "Cobalt & Mint",
+        swatch: "#1D4ED8",
+        secondarySwatch: "#6EE7D8",
+        image: "/products/pouch-cobalt-mint.png",
       },
     ],
     shortDescription:
