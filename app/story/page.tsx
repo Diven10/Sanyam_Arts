@@ -133,6 +133,37 @@ export default function StoryPage() {
           ))}
         </section>
 
+        {/* Behind the Stitches — Studio Video */}
+        <section className="border-t border-[#1E1E1E]/14 py-12 sm:py-16 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+          <div className="md:col-span-6 space-y-3">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#575148]">
+              From the Studio
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#1E1E1E] font-normal leading-[1.15]">
+              A closer look at the craft.
+            </h2>
+            <p className="text-sm sm:text-base text-[#575148] leading-relaxed">
+              Every piece takes time, steady hands, and care—from the first slip
+              knot to the final stitch.
+            </p>
+          </div>
+          <div className="md:col-span-6 flex justify-center md:justify-end">
+            <div className="w-full max-w-xs sm:max-w-sm overflow-hidden border border-[#1E1E1E]/15 shadow-[0_18px_40px_rgba(30,30,30,0.16)] bg-[#E9E4D8]">
+              <video
+                src="/brand/story-video-2.mp4"
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Sanyam Arts behind the scenes crochet video"
+                className="w-full h-auto max-h-[480px] object-contain block"
+              />
+            </div>
+          </div>
+        </section>
+
         {/* Quiet Closing Note & Actions */}
         <section className="border-t border-[#1E1E1E]/14 pt-12 sm:pt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-8">
           <div className="space-y-2 max-w-md">
