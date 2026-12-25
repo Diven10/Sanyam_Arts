@@ -56,17 +56,34 @@ export default function StoryPage() {
       <SiteNavbar />
 
       <main className="flex-1 max-w-5xl mx-auto w-full px-5 sm:px-8 pt-12 sm:pt-20 pb-20">
-        {/* Opening Editorial Statement */}
-        <header className="max-w-3xl space-y-5 pb-14 sm:pb-20 border-b border-[#1E1E1E]/14">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-[#575148]">
-            The meaning behind the name
-          </p>
-          <h1 className="font-serif text-5xl sm:text-7xl text-[#1E1E1E] font-normal leading-[1.03] tracking-[-0.01em]">
-            Sanyam means patience.
-          </h1>
-          <p className="font-serif italic text-xl sm:text-2xl text-[#575148] leading-relaxed">
-            In a world built for speed, crochet refuses to be hurried.
-          </p>
+        {/* Opening Editorial Statement with Studio Video */}
+        <header className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center pb-14 sm:pb-20 border-b border-[#1E1E1E]/14">
+          <div className="md:col-span-7 space-y-5">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#575148]">
+              The meaning behind the name
+            </p>
+            <h1 className="font-serif text-5xl sm:text-7xl text-[#1E1E1E] font-normal leading-[1.03] tracking-[-0.01em]">
+              Sanyam means patience.
+            </h1>
+            <p className="font-serif italic text-xl sm:text-2xl text-[#575148] leading-relaxed">
+              In a world built for speed, crochet refuses to be hurried.
+            </p>
+          </div>
+
+          <div className="md:col-span-5 flex justify-center md:justify-end">
+            <div className="w-full max-w-[260px] sm:max-w-[280px] aspect-[478/850] overflow-hidden border border-[#1E1E1E]/15 shadow-[0_18px_40px_rgba(30,30,30,0.16)] bg-[#E9E4D8]">
+              <video
+                src="/brand/story-video.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Sanyam Arts handmade crochet studio video"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         </header>
 
         {/* Tactile Asymmetric Chapters Floating Directly on Cotton Canvas */}
