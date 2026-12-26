@@ -66,7 +66,7 @@ export function SiteNavbar({
           : "border-b border-transparent pointer-events-none"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-[70px] sm:h-[88px] flex items-center justify-between">
         {/* Left: Mobile Menu Toggle + Logo */}
         <div className="flex items-center gap-3">
           <button
@@ -86,7 +86,7 @@ export function SiteNavbar({
 
           <Link
             href="/"
-            aria-label="Sanyam Arts Home"
+            aria-label="Sanyam Arts — Small hands Big Creativity"
             onClick={() => {
               setMobileMenuOpen(false);
               setShopMenuOpen(false);
@@ -94,11 +94,11 @@ export function SiteNavbar({
                 onSelectCategory("All");
               }
             }}
-            className="block shrink-0"
+            className="flex flex-col items-start shrink-0"
           >
             <div
               ref={navLogoRef}
-              className={`h-10 sm:h-12 w-[72px] sm:w-[86px] flex items-center transition-opacity duration-200 ${
+              className={`h-9 sm:h-11 w-[72px] sm:w-[86px] flex items-center transition-opacity duration-200 ${
                 isDocked ? "opacity-100" : "opacity-0"
               }`}
             >
@@ -109,6 +109,13 @@ export function SiteNavbar({
                 className="w-full h-full object-contain"
               />
             </div>
+            <span
+              className={`font-serif italic text-[9px] sm:text-[10px] leading-none tracking-[0.05em] text-[#575148] whitespace-nowrap mt-0.5 transition-opacity duration-700 ${
+                isDocked ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              Small hands Big Creativity
+            </span>
           </Link>
         </div>
 

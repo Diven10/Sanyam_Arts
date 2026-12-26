@@ -355,7 +355,7 @@ export function ProductShowcaseHome({
       {/* Minimal Footer */}
       <footer className="border-t border-[#1E1E1E]/12 mt-auto">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#575148]">
-          <p>© 2026 Sanyam Arts · Handmade crochet goods</p>
+          <p>© 2026 Sanyam Arts · Small hands Big Creativity</p>
           <div className="flex items-center gap-6 uppercase tracking-[0.14em] text-[#1E1E1E]/80">
             <Link href="/custom" className="hover:text-[#1E1E1E]">
               Custom
